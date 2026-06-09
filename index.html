@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Isha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+/* BODY */
+body{
+  margin:0;
+  background:#ffe6f2;
+  font-family:Arial;
+  overflow:hidden;
+}
+
+/* START SCREEN */
+#startScreen{
+  width:100vw;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ffb6c1;
+  flex-direction:column;
+}
+#startScreen button{
+  font-size:30px;
+  padding:20px 40px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 20px pink;
+  transition:0.3s;
+}
+#startScreen button:hover{
+  background:#ff1f6a;
+  transform:scale(1.1);
+}
+
+/* SIGNATURE */
+.signature{
+  position:fixed;
+  bottom:15px;
+  right:20px;
+  font-family:'Pacifico',cursive;
+  font-size:20px;
+  color:#ff4d88;
+  opacity:0.8;
+  z-index:100;
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+  opacity:0.8;
+  pointer-events:none;
+}
+@keyframes floatUp{
+  to{
+    transform:translateY(-120vh);
+    opacity:0;
+  }
+}
+
+/* CARD */
+.card{
+  width:350px;
+  background:white;
+  padding:25px;
+  border-radius:22px;
+  text-align:center;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 25px pink;
+}
+.hide{display:none;}
+.title{
+  font-family:'Pacifico',cursive;
+  font-size:28px;
+  color:#ff4d88;
+}
+.card img{
+  width:160px;
+  margin:15px 0;
+  animation:floatImg 2s infinite;
+}
+@keyframes floatImg{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+
+/* BUTTONS */
+button{
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  margin:8px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.yes{
+  background:#ff4d88;
+  color:white;
+  box-shadow:0 0 10px pink;
+}
+.yes:hover{
+  background:#ff1f6a;
+  box-shadow:0 0 20px #ff4d88;
+  transform:scale(1.05);
+}
+.no{
+  background:#eee;
+  color:#444;
+}
+.no:hover{
+  background:#ffc1d6;
+  box-shadow:0 0 15px #ff4d88;
+  transform:scale(1.05);
+}
+.msg{
+  display:none;
+  margin-top:10px;
+  color:#ff4081;
+  font-weight:bold;
+}
+
+/* GIFT BUTTONS */
+.giftBtn{
+  width:90%;
+  padding:12px;
+  border-radius:15px;
+  margin:8px;
+  border:2px solid pink;
+  background:#fff0f6;
+  cursor:pointer;
+  transition:0.3s;
+}
+.giftBtn:hover{
+  background:#ffe0ec;
+  box-shadow:0 0 20px pink;
+  transform:scale(1.03);
+}
+
+/* GIFT BOX */
+.gift-box{
+  border:3px solid #ff4d88;
+  border-radius:20px;
+  padding:15px;
+  background:#fff0f6;
+  box-shadow:0 0 15px pink;
+  transition:0.3s;
+}
+.gift-box:hover{
+  background:#ffe0ec;
+  box-shadow:0 0 25px #ff4d88;
+  transform:scale(1.03);
+}
+
+/* PHOTO GRID */
+.photo-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:10px;
+}
+.photo-grid img{
+  width:100px;
+  height:100px;
+  object-fit:cover;
+  border-radius:10px;
+  border:4px solid pink;
+}
+
+/* GIFT TEXT */
+.gift-text{
+  font-size:15px;
+  color:#444;
+  margin-top:10px;
+  line-height:1.6;
+}
+
+/* BACK */
+.back{
+  background:#999;
+  color:white;
+  margin-top:15px;
+}
+.back:hover{
+  background:#777;
+}
+
+/* MUSIC CONTROLS */
+.music-controls{
+  position:fixed;
+  top:15px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#fff0f6;
+  padding:5px 10px;
+  border-radius:20px;
+  box-shadow:0 0 15px pink;
+  display:none; /* hidden until start */
+}
+.music-controls button{
+  font-size:18px;
+  padding:6px 12px;
+  border-radius:50%;
+  background:#ff4d88;
+  color:white;
+  border:none;
+  cursor:pointer;
+  transition:0.3s;
+}
+.music-controls button:hover{
+  background:#ff1f6a;
+  transform:scale(1.2);
+}
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- START SCREEN -->
+<div id="startScreen">
+  <button onclick="startExperience()">Click Me ❤️</button>
+</div>
+
+<!-- Music Controls -->
+<div class="music-controls" id="musicControls">
+  <button onclick="volumeDown()">-</button>
+  <button onclick="togglePlayPause()" id="playPauseBtn">⏯</button>
+  <button onclick="volumeUp()">+</button>
+</div>
+
+<!-- SIGNATURE -->
+<div class="signature">Ganesh 💖</div>
+
+<!-- PAGE 1 -->
+<div class="card hide" id="p1">
+<div class="title">Ishu 💞</div>
+<img src="7.jpg">
+<p>Are you ready for a sweet  challenge? 😘</p>
+<button class="yes" onclick="go(2)">Yes</button>
+<button class="no" onclick="msg(1)">No</button>
+<div class="msg" id="m1">No,vanna mildaina❤️</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card hide" id="p2">
+<div class="title">Love Question💕</div>
+<img src="image2.png">
+<p>Are you the prettiest girl in the world? 💖</p>
+<button class="yes" onclick="go(3)">Yes</button>
+<button class="no" onclick="msg(2)">No</button>
+<div class="msg" id="m2">Wrong answer, you definitely are ❤️❤️</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card hide" id="p3">
+<div class="title">Love Question 💞</div>
+<img src="image3.png">
+<p>Do you think we make a perfect pair? 💑</p>
+<button class="yes" onclick="go(4)">Yes</button>
+<button class="no" onclick="msg(3)">No</button>
+<div class="msg" id="m3">'No' not found here 😅😅</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="card hide" id="p4">
+<div class="title">Love Question 💝</div>
+<img src="image4.png">
+<p>Do I make you feel loved every day?</p>
+<button class="yes" onclick="go(5)">Yes</button>
+<button class="no" onclick="msg(4)">No</button>
+<div class="msg" id="m4">I will try ajhai dherai hai tw  😟😟! (aile chai yes nai vandeu na)</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="card hide" id="p5">
+<div class="title">Love Question 💝</div>
+<img src="image5.png">
+<p>Will you be mine forever?</p>
+<button class="yes" onclick="go(6)">Yes</button>
+<button class="no" onclick="msg(5)">No</button>
+<div class="msg" id="m5">Access denied, you are stuck with me hai! 😂😂</div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="card hide" id="p6">
+<div class="title">Success ❤️</div>
+<img src="image6.png">
+<p>I have three special gifts for you. Pick one to open: 🎁</p>
+<button class="giftBtn" onclick="openGift(1)">🎁 Gift 1</button>
+<button class="giftBtn" onclick="openGift(2)">💌 Gift 2</button>
+<button class="giftBtn" onclick="openGift(3)">💖 Gift 3</button>
+</div>
+
+
+<!-- GIFT 1 -->
+<div class="card hide" id="g1">
+<div class="title">Your best photos 💕</div>
+<div class="gift-box">
+<div class="photo-grid">
+<img src="1.jpg">
+<img src="6.jpg">
+<img src="3.jpg">
+<img src="4.jpg">
+<img src="5.jpg">
+</div>
+<div class="gift-text">
+This small collection which you have sent to me is just a small reminder of how beautiful you are.and how much special you are for me.. ❣️💚❣️.
+</div>
+</div>
+<button class="back" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- GIFT 2 -->
+<div class="card hide" id="g2">
+<div class="title">Love Letter 💌</div>
+<div class="gift-box">
+<div class="gift-text">
+My ....,❤<br><br>
+Even though I know you belong to someone else or not, I still ended up falling in love with you.
+I didn’t plan for this to happen. I never wanted to cross any lines or make things complicated. But somewhere between our conversations, your smile, and the way you understand me, my heart quietly chose you.
+
+I know this feeling might be one-sided, and I respect your situation more than anything. I’m not writing this to expect something in return or to make you uncomfortable. I just felt it was unfair to my own heart to keep pretending that I don’t feel anything.
+
+You’ve become someone very special to me  from first time— someone who makes ordinary days brighter without even trying. And even if this love has to stay silent and respectful from a distance, I’m grateful that I got to feel it.
+
+No matter what, I’ll always wish happiness for you — even if that happiness isn’t with me.<br>
+my forever 💖
+</div>
+</div>
+<button class="back" onclick="back()">⬅ Back</button>
+</div>
+
+<!-- GIFT 3 -->
+<div class="card hide" id="g3">
+<div class="title">My Promise 🤞</div>
+<div class="gift-box">
+<div class="gift-text">
+I promise that I will always be there for you, and I won't ever let you down on anything. Be it small or big, I will always stand firm with you 🫰🫰
+Even though I don't know you belong to someone else or not, I still fell for you.
+
+But this is my promise — I will always respect your happiness, our relationship, and your peace. I will never make things complicated or uncomfortable for you.
+
+No matter what, I’ll quietly wish the best for you, even if it’s from a distance.
+</div>
+</div>
+<button class="back" onclick="back()">⬅ Back</button>
+</div>
+
+<script>
+// Floating Hearts
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(15+Math.random()*20)+"px";
+  h.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+
+// Page navigation
+function go(n){
+  document.querySelectorAll(".card").forEach(c=>c.classList.add("hide"));
+  document.getElementById("p"+n).classList.remove("hide");
+}
+function msg(n){ document.getElementById("m"+n).style.display="block"; }
+function openGift(n){ 
+  document.querySelectorAll(".card").forEach(c=>c.classList.add("hide"));
+  document.getElementById("g"+n).classList.remove("hide");
+}
+function back(){
+  document.querySelectorAll(".card").forEach(c=>c.classList.add("hide"));
+  document.getElementById("p6").classList.remove("hide");
+}
+
+// Music control
+var music = document.getElementById("bgMusic");
+var playPauseBtn = document.getElementById("playPauseBtn");
+
+// Start button function
+function startExperience(){
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("musicControls").style.display = "flex";
+  document.getElementById("p1").classList.remove("hide");
+  music.volume = 0.5;
+  music.play().catch(()=>{});
+}
+
+// Volume
+function volumeUp(){ if(music.volume<1) music.volume+=0.1; }
+function volumeDown(){ if(music.volume>0) music.volume-=0.1; }
+
+// Play/Pause toggle
+function togglePlayPause(){
+  if(music.paused){ music.play(); }else{ music.pause(); }
+}
+</script>
+</body>
+</html>
